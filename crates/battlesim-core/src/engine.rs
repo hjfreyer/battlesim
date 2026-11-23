@@ -18,8 +18,8 @@ use crate::dice::{Dice, RollSpec};
 use crate::event::{Choice, Constraint, Event, EventId, Expect, Fizzle, Input, Purpose};
 use crate::rule::{Before, Log, Phase, Proposal, ProposalId, Rule, RuleKey, Scope, Slot, Step, View};
 use crate::state::{Id, Setup, State};
-use std::fmt;
 use std::sync::Arc;
+use thiserror::Error;
 
 /// Limits that stop a fight which would never end by itself.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -39,48 +39,30 @@ impl Default for Config {
 }
 
 /// A limit was hit. The fight ended as an error, not a result.
-#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+#[derive(Copy, Clone, Debug, PartialEq, Eq, Error)]
 pub enum Fault {
+    #[error("the stack grew past its limit, which means rules are triggering each other without end")]
     StackTooDeep,
+    #[error("one turn committed more events than the limit, which means rules are looping")]
     TooManyEvents,
 }
 
-impl fmt::Display for Fault {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Fault::StackTooDeep => {
-                "the stack grew past its limit, which means rules are triggering each other without end"
-            }
-            Fault::TooManyEvents => "one turn committed more events than the limit, which means rules are looping",
-        })
-    }
-}
-
 /// Why an input was refused. A refused input changes nothing.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Error)]
 pub enum Invalid {
+    #[error("the fight is over; no input is expected")]
     NothingExpected,
+    #[error("a roll is expected, not a choice")]
     ExpectedRoll,
+    #[error("a choice is expected, not a roll")]
     ExpectedChoice,
+    #[error("the roll must be between {min} and {max}")]
     OutOfRange { min: u32, max: u32 },
+    #[error("that choice does not satisfy the constraint")]
     NotAllowed,
+    #[error("the fight ended in an error: {0}")]
     Faulted(Fault),
 }
-
-impl fmt::Display for Invalid {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Invalid::NothingExpected => f.write_str("the fight is over; no input is expected"),
-            Invalid::ExpectedRoll => f.write_str("a roll is expected, not a choice"),
-            Invalid::ExpectedChoice => f.write_str("a choice is expected, not a roll"),
-            Invalid::OutOfRange { min, max } => write!(f, "the roll must be between {min} and {max}"),
-            Invalid::NotAllowed => f.write_str("that choice does not satisfy the constraint"),
-            Invalid::Faulted(fault) => write!(f, "the fight ended in an error: {fault}"),
-        }
-    }
-}
-
-impl std::error::Error for Invalid {}
 
 /// A proposed event waiting on the stack.
 pub(crate) struct Pending {
