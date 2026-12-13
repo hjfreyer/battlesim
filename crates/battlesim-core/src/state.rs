@@ -337,7 +337,7 @@ impl State {
                 }
             }
             Event::EffectAttached { target, source, effect } => {
-                let expiry = self.expiry(effect.duration, *source);
+                let expiry = self.expiry(effect.duration, *source, *target);
                 let id = self.next_effect;
                 self.next_effect += 1;
                 let c = self.creature_mut(*target);
@@ -415,12 +415,13 @@ impl State {
         }
     }
 
-    fn expiry(&self, duration: Duration, source: Option<Id>) -> Option<Expiry> {
+    fn expiry(&self, duration: Duration, source: Option<Id>, bearer: Id) -> Option<Expiry> {
         let Duration::Until(until) = duration else { return None };
         let next = |id: Id| self.creature(id).turns_started + 1;
         match until {
             Until::StartOfNextTurn => source.map(|who| Expiry { who, at: Boundary::Start, turn: next(who) }),
             Until::EndOfNextTurn => source.map(|who| Expiry { who, at: Boundary::End, turn: next(who) }),
+            Until::StartOfBearersTurn => Some(Expiry { who: bearer, at: Boundary::Start, turn: next(bearer) }),
             Until::EndOfTurn => {
                 self.current.map(|who| Expiry { who, at: Boundary::End, turn: self.creature(who).turns_started })
             }

@@ -1,0 +1,12 @@
+name: Four level 3 PCs vs 3 wolves
+note: Encounterra result in results/party_vs_3_wolves.json. There the wolves start 70 feet away.
+sides:
+  - name: party
+    combatants:
+      - {block: blocks/fighter-3.yaml, name: Fighter}
+      - {block: blocks/cleric-3.yaml, name: Cleric}
+      - {block: blocks/rogue-3.yaml, name: Rogue, back: true}
+      - {block: blocks/ranger-3.yaml, name: Ranger, back: true}
+  - name: monsters
+    combatants:
+      - {block: blocks/wolf.yaml, count: 3}

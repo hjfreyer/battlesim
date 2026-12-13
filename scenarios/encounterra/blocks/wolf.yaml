@@ -1,0 +1,24 @@
+name: Wolf
+source: SRD 5.2.1; numbers match Encounterra's `wolf` preset
+ac: 12
+hp: 11
+abilities: {str: 14, dex: 15, con: 12, int: 3, wis: 12, cha: 6}
+actions:
+  - name: Bite
+    target: melee
+    approx: The target stands up at the start of its next turn, for free, since there is no movement to spend.
+    effect:
+      - attack:
+          bonus: 4
+          on_hit:
+            - damage: {dice: 1d6+2, type: piercing}
+            - if:
+                when: "target.size <= medium"
+                then:
+                  - apply: {condition: prone, duration: {until: start_of_bearers_turn}}
+traits:
+  - name: Pack Tactics
+    before: Attack
+    as: attacker
+    when: "ally_engaged_with(target)"
+    change: {advantage: true}

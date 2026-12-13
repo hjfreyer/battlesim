@@ -369,7 +369,7 @@ pub enum Duration {
 }
 
 /// Turn boundaries an effect can end on. "Next turn" is counted for the
-/// creature that applied the effect.
+/// creature that applied the effect, unless the name says otherwise.
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Until {
@@ -377,6 +377,9 @@ pub enum Until {
     EndOfNextTurn,
     /// The end of the turn in progress, whoever's it is.
     EndOfTurn,
+    /// The start of the next turn of the creature that bears the effect.
+    /// This is when a prone creature stands up.
+    StartOfBearersTurn,
 }
 
 /// The native event kinds. A trait names one of these to say what it reacts to.
