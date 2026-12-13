@@ -1,0 +1,45 @@
+name: Ranger 3
+source: 2024 PHB Hunter, level 3; scores, AC and HP from Encounterra's preset
+ac: 15
+hp: 28
+death_saves: true
+abilities: {str: 12, dex: 16, con: 14, int: 8, wis: 16, cha: 8}
+saves: {str: 3, dex: 5}
+resources:
+  favored_enemy: {max: 2, recharge: long_rest}
+  spell_slot_1: {max: 3, recharge: long_rest}
+  colossus_slayer: {max: 1, recharge: any_turn}
+actions:
+  - name: Cure Wounds
+    tags: [spell]
+    uses: {spell_slot_1: 1}
+    target: ally
+    effect:
+      - heal: {dice: 2d8+3}
+  - name: Hunter's Mark
+    cost: bonus_action
+    uses: {favored_enemy: 1}
+    tags: [spell]
+    target: self
+    text: Mark a creature; your weapon hits against it deal an extra 1d6 Force damage. Concentration. When the target drops, move the mark as a Bonus Action.
+    approx: Modeled as a buff on the ranger that adds 1d6 to every weapon hit for the fight, as if the mark always moved to the current target. Concentration is not modeled.
+    effect:
+      - apply:
+          name: Hunter's Mark
+          traits:
+            - {after: Hit, as: attacker, effect: [{damage: {dice: 1d6, type: force}}]}
+  - name: Longbow
+    tags: [ranged]
+    target: ranged
+    text: +3 Dex, +2 proficiency, +2 Archery fighting style.
+    approx: Slow mastery left out; there is no movement.
+    effect:
+      - attack: {bonus: 7, on_hit: [{damage: {dice: 1d8+3, type: piercing}}]}
+traits:
+  - name: Colossus Slayer
+    after: Hit
+    as: attacker
+    when: "target.hp < target.max_hp"
+    uses: {colossus_slayer: 1}
+    effect:
+      - damage: {dice: 1d8, type: inherit}

@@ -1,0 +1,46 @@
+# Encounterra's numbers for each scenario, taken from its API on 2026-12-13.
+# 500 fights each, balanced tactics, fully rested, 15x15 blank map,
+# heroes at x=0 and monsters at x=13 (ogre) or x=14 (wolves), 5 ft squares.
+# party_death is Encounterra's casualty rate: at least one hero died.
+# Damage is per fight, summed over the side.
+
+monk-vs-ogre:
+  fights: 500
+  party_win: 0.854
+  party_death: 0.146
+  rounds_median: 7
+  rounds_max: 17
+  party_damage: 65.7
+  monster_damage: 19.4
+party-vs-3-wolves:
+  fights: 500
+  party_win: 1
+  party_death: 0
+  rounds_median: 2
+  rounds_max: 5
+  party_damage: 50.0
+  monster_damage: 2.9
+party-vs-5-wolves:
+  fights: 500
+  party_win: 1
+  party_death: 0.012
+  rounds_median: 3
+  rounds_max: 7
+  party_damage: 85.1
+  monster_damage: 13.7
+party-vs-7-wolves:
+  fights: 500
+  party_win: 1
+  party_death: 0.118
+  rounds_median: 4.5
+  rounds_max: 8
+  party_damage: 119.8
+  monster_damage: 37.6
+party-vs-9-wolves:
+  fights: 500
+  party_win: 0.934
+  party_death: 0.446
+  rounds_median: 6
+  rounds_max: 15
+  party_damage: 148.7
+  monster_damage: 84.7

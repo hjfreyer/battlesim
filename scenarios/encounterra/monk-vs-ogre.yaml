@@ -1,0 +1,9 @@
+name: Monk 3 vs Ogre
+note: Encounterra result in results/monk_vs_ogre.json. There the two start 65 feet apart.
+sides:
+  - name: party
+    combatants:
+      - {block: blocks/monk-3.yaml, name: Monk}
+  - name: monsters
+    combatants:
+      - {block: blocks/ogre.yaml}

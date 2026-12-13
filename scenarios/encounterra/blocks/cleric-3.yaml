@@ -1,0 +1,38 @@
+name: Cleric 3
+source: 2024 PHB Life Domain, level 3; scores, AC and HP from Encounterra's preset
+ac: 14
+hp: 21
+death_saves: true
+abilities: {str: 14, dex: 10, con: 14, int: 8, wis: 16, cha: 12}
+saves: {wis: 5, cha: 3}
+resources:
+  spell_slot_1: {max: 4, recharge: long_rest}
+  spell_slot_2: {max: 2, recharge: long_rest}
+  channel_divinity: {max: 2, recharge: short_rest}
+actions:
+  - name: Healing Word
+    cost: bonus_action
+    uses: {spell_slot_1: 1}
+    tags: [spell]
+    target: ally
+    text: 2d4 + Wis modifier, plus 2 + spell level from Disciple of Life.
+    effect:
+      - heal: {dice: 2d4+6}
+  - name: Preserve Life
+    uses: {channel_divinity: 1}
+    target: ally
+    text: Restore 5 x cleric level hit points, split among Bloodied creatures, none above half their maximum.
+    approx: All 15 points go to one creature and the half-maximum cap is ignored.
+    effect:
+      - heal: {dice: "15"}
+  - name: Cure Wounds
+    uses: {spell_slot_1: 1}
+    tags: [spell]
+    target: ally
+    effect:
+      - heal: {dice: 2d8+6}
+  - name: Mace
+    target: melee
+    approx: Bless, Aid, Spiritual Weapon and Guiding Bolt are left out; the cleric keeps its slots for healing.
+    effect:
+      - attack: {bonus: 4, on_hit: [{damage: {dice: 1d6+2, type: bludgeoning}}]}

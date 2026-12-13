@@ -1,0 +1,39 @@
+name: Fighter 3
+source: 2024 PHB Champion, level 3; scores, AC and HP from Encounterra's preset
+ac: 16
+hp: 30
+death_saves: true
+abilities: {str: 16, dex: 10, con: 14, int: 8, wis: 12, cha: 12}
+saves: {str: 5, con: 4}
+resources:
+  second_wind: {max: 2, recharge: long_rest}
+  action_surge: {max: 1, recharge: short_rest}
+actions:
+  - name: Greatsword
+    tags: [heavy]
+    target: melee
+    text: 2d6+3 slashing. Great Weapon Fighting treats any 1 or 2 on a damage die as a 3. Graze mastery deals Str modifier damage on a miss.
+    approx: Great Weapon Fighting is folded into a flat +1, 2d6+4 (average 11.0 against the rule's 11.33).
+    effect:
+      - attack:
+          bonus: 5
+          on_hit: [{damage: {dice: 2d6+4, type: slashing}}]
+          on_miss: [{damage: {dice: "3", type: slashing}}]
+  - name: Second Wind
+    cost: bonus_action
+    uses: {second_wind: 1}
+    target: self
+    effect:
+      - heal: {dice: 1d10+3}
+  - name: Action Surge
+    cost: free
+    uses: {action_surge: 1}
+    effect:
+      - restore: {resource: action, amount: 1}
+traits:
+  - name: Improved Critical
+    before: Hit
+    as: attacker
+    when: "event.natural >= 19"
+    change: {crit: true}
+    approx: A natural 19 that misses still misses.

@@ -1,0 +1,16 @@
+name: Ogre
+source: SRD 5.2.1; numbers match Encounterra's `ogre` preset
+size: large
+ac: 11
+hp: 68
+abilities: {str: 19, dex: 8, con: 16, int: 5, wis: 7, cha: 7}
+actions:
+  - name: Greatclub
+    target: melee
+    effect:
+      - attack: {bonus: 6, on_hit: [{damage: {dice: 2d8+4, type: bludgeoning}}]}
+  - name: Javelin
+    target: ranged
+    approx: Only used when nothing is in reach, which without movement never happens.
+    effect:
+      - attack: {bonus: 6, on_hit: [{damage: {dice: 2d6+4, type: piercing}}]}

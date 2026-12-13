@@ -1,0 +1,51 @@
+name: Monk 3
+source: 2024 PHB Warrior of the Open Hand, level 3; scores, AC and HP from Encounterra's preset
+ac: 15
+hp: 24
+death_saves: true
+abilities: {str: 10, dex: 16, con: 14, int: 8, wis: 16, cha: 8}
+saves: {str: 3, dex: 5}
+resources:
+  focus: {max: 3, recharge: short_rest}
+actions:
+  # Flurry first, so a topple lands before the action's attack.
+  - name: Flurry of Blows
+    cost: bonus_action
+    uses: {focus: 1}
+    target: melee
+    text: Spend 1 Focus Point to make two Unarmed Strikes as a Bonus Action. Open Hand Technique - each hit can topple (Dex save or prone).
+    approx: Always picks Topple from Open Hand Technique. Both strikes go at the same target.
+    effect:
+      - attack: &flurry_strike
+          bonus: 5
+          on_hit:
+            - damage: {dice: 1d6+3, type: bludgeoning}
+            - save:
+                ability: dex
+                dc: 13
+                on_fail: [{apply: {condition: prone, duration: {until: start_of_bearers_turn}}}]
+      - attack: *flurry_strike
+  - name: Unarmed Strike
+    target: melee
+    effect:
+      - attack: {bonus: 5, on_hit: [{damage: {dice: 1d6+3, type: bludgeoning}}]}
+  - name: Bonus Unarmed Strike
+    cost: bonus_action
+    target: melee
+    effect:
+      - attack: {bonus: 5, on_hit: [{damage: {dice: 1d6+3, type: bludgeoning}}]}
+traits:
+  - name: Deflect Attacks
+    before: Damage
+    as: target
+    optional: true
+    uses: {reaction: 1}
+    when: "event.type == bludgeoning or event.type == piercing or event.type == slashing"
+    text: When hit by an attack that deals Bludgeoning, Piercing or Slashing damage, reduce the damage by 1d10 + Dex modifier + monk level.
+    approx: Reduces by the average, 11, since a reduction cannot be a roll. Never redirects the attack. Fires on any such damage, not only attack damage.
+    change: {reduce: 11}
+  - name: Uncanny Metabolism
+    after: FightStarted
+    ignored: true
+    text: On rolling initiative, regain all Focus Points and heal 1d6 + monk level, once per long rest.
+    approx: Ignored; the monk starts fully rested, so it would do nothing.

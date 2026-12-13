@@ -1,0 +1,40 @@
+name: Rogue 3
+source: 2024 PHB Thief, level 3; scores, AC and HP from Encounterra's preset
+ac: 15
+hp: 21
+death_saves: true
+abilities: {str: 8, dex: 16, con: 12, int: 14, wis: 12, cha: 12}
+saves: {dex: 5, int: 4}
+resources:
+  sneak_attack: {max: 1, recharge: any_turn}
+actions:
+  - name: Steady Aim
+    cost: bonus_action
+    target: self
+    text: As a Bonus Action, give yourself Advantage on your next attack roll this turn. Your Speed is 0 until the end of the turn.
+    approx: Advantage on every attack this turn; the rogue only makes one.
+    effect:
+      - apply:
+          name: Steady Aim
+          duration: {until: end_of_turn}
+          traits:
+            - {before: Attack, as: attacker, change: {advantage: true}}
+  - name: Shortbow
+    tags: [ranged]
+    target: ranged
+    approx: Vex mastery left out; Steady Aim already gives advantage every turn.
+    effect:
+      - attack: {bonus: 5, on_hit: [{damage: {dice: 1d6+3, type: piercing}}]}
+  - name: Rapier
+    tags: [finesse]
+    target: melee
+    effect:
+      - attack: {bonus: 5, on_hit: [{damage: {dice: 1d8+3, type: piercing}}]}
+traits:
+  - name: Sneak Attack
+    after: Hit
+    as: attacker
+    when: "(has_tag(action, finesse) or has_tag(action, ranged)) and (event.advantage or (ally_engaged_with(target) and not event.disadvantage))"
+    uses: {sneak_attack: 1}
+    effect:
+      - damage: {dice: 2d6, type: inherit}

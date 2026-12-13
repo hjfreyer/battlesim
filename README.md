@@ -88,16 +88,22 @@ resource or condition is an error that lists the valid ones.
   language, dice.
 - `data/conditions.yaml`: the built-in conditions, written as traits.
 - `drive.rs`, `trace.rs`: simple proposers and a text rendering of the log.
+- `policy.rs`: `FocusFire`, a first real policy. It heals the fallen, hits the
+  weakest enemy, and takes every reaction.
+- `sim.rs`: scenario files, a Monte Carlo runner, and the summary of a batch.
+- `scenarios/encounterra/`: five fights checked against another simulator,
+  with the results.
 
 ## Running it
 
 ```sh
 cargo test
 cargo run --example skirmish -- 7   # one fight with seed 7, printed as a trace
+cargo run --release --example validate -- scenarios/encounterra/*.yaml   # 10,000 fights each
 ```
 
 ## Not here yet
 
 Movement and opportunity attacks, area effects, concentration, effects that
 end on a repeated save, bonuses that are themselves dice, legendary actions,
-the command-line interface, policies and the encounter report.
+the command-line interface, tunable policies and the encounter report.
